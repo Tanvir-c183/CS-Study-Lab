@@ -3,67 +3,420 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CS Study Lab — Interactive Solvers & Simulators</title>
+<title>CS Study Lab — Interactive Solvers &amp; Simulators</title>
 <meta name="description" content="Interactive CS study tools, solvers, simulators and visualizers for DAA and Computer Networks.">
 <meta name="author" content="Tanvir Ahmed">
+<meta name="keywords" content="CS Study Lab, DAA Solver, Dynamic Programming, Greedy Algorithms, Activity Selection, Graham Scan, Computer Networks Visualizer, Go-Back-N, Selective Repeat, Stop-and-Wait, CIDR, VLSM, CRC, Hamming Code">
+<link rel="canonical" href="https://tanvir-c183.github.io/CS-Study-Lab/">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%232563eb'/><text x='50%' y='54%' dominant-baseline='middle' text-anchor='middle' fill='white' font-family='system-ui,sans-serif' font-weight='900' font-size='28'>CS</text></svg>">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CS Study Lab">
+<meta property="og:title" content="CS Study Lab — Interactive DAA Solvers &amp; Computer Networks Simulators">
+<meta property="og:description" content="13 browser-based interactive solvers, protocol simulators, and visualizers for Design &amp; Analysis of Algorithms (DAA) and Computer Networks.">
+<meta property="og:url" content="https://tanvir-c183.github.io/CS-Study-Lab/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="CS Study Lab — Interactive DAA Solvers &amp; CN Simulators">
+<meta name="twitter:description" content="Learn DAA and Computer Networks by solving, simulating, and visualizing interactively in your browser.">
 <meta name="google-site-verification" content="jiZmPdkbQVFN5ut06EcVaNa-wb5hz8mR1yHubkW5clU" />
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "WebApplication",
+  "name": "CS Study Lab",
+  "url": "https://tanvir-c183.github.io/CS-Study-Lab/",
+  "description": "Interactive CS study tools, solvers, simulators and visualizers for DAA and Computer Networks.",
+  "applicationCategory": "EducationalApplication",
+  "operatingSystem": "Any",
+  "author": { "@type": "Person", "name": "Tanvir Ahmed" }
+}
+</script>
 <style>
-:root{--bg:#f7f8fa;--card:#fff;--text:#111827;--muted:#64748b;--border:#e5e7eb;--accent:#2563eb;--soft:#eff6ff;--shadow:0 10px 30px rgba(15,23,42,.07)}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--text);line-height:1.5}a{text-decoration:none;color:inherit}.container{width:min(1180px,calc(100% - 32px));margin:auto}
-header{position:sticky;top:0;z-index:10;background:rgba(247,248,250,.9);backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}nav{height:70px;display:flex;align-items:center;justify-content:space-between}.brand{font-weight:850;font-size:18px;display:flex;gap:10px;align-items:center}.logo{width:40px;height:40px;border-radius:12px;background:#111827;color:#fff;display:grid;place-items:center;font-weight:900}.navlink{color:var(--muted);font-size:14px;font-weight:700}
-.hero{text-align:center;padding:76px 0 45px}.eyebrow{display:inline-block;padding:7px 12px;border-radius:999px;background:var(--soft);color:var(--accent);font-size:13px;font-weight:800}.hero h1{font-size:clamp(40px,7vw,70px);line-height:1.02;letter-spacing:-.05em;margin:18px auto 16px;max-width:900px}.hero p{max-width:730px;margin:auto;color:var(--muted);font-size:18px}
-.controls{padding:20px 0}.search{width:100%;padding:17px 19px;border:1px solid var(--border);border-radius:15px;background:#fff;font-size:16px;outline:none;box-shadow:var(--shadow)}.search:focus{border-color:var(--accent)}.filters{display:flex;gap:9px;flex-wrap:wrap;margin:16px 0 30px}.filter{border:1px solid var(--border);background:#fff;padding:9px 15px;border-radius:999px;cursor:pointer;font-weight:750;color:var(--muted)}.filter.active{background:#111827;color:#fff;border-color:#111827}
-.section{padding:24px 0 45px}.section h2{font-size:28px;margin:0}.section-sub{color:var(--muted);margin:5px 0 20px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}.card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:22px;box-shadow:var(--shadow);transition:.18s}.card:hover{transform:translateY(-3px);border-color:#cbd5e1}.icon{font-size:28px}.tag{display:inline-block;margin-top:12px;padding:5px 9px;border-radius:999px;background:var(--soft);color:var(--accent);font-size:12px;font-weight:800}.card h3{margin:12px 0 7px;font-size:19px}.card p{margin:0 0 18px;color:var(--muted);font-size:14px}.open{display:inline-block;color:var(--accent);font-weight:800;font-size:14px}.empty{display:none;text-align:center;color:var(--muted);padding:35px}
-footer{border-top:1px solid var(--border);padding:30px 0;color:var(--muted);font-size:14px;text-align:center}.credit{color:#2563eb;font-weight:800}
+:root{
+  --bg:#f8fafc;--card:#ffffff;--text:#0f172a;--muted:#64748b;--border:#e2e8f0;
+  --accent:#2563eb;--accent-hover:#1d4ed8;--soft:#eff6ff;--soft-cn:#ecfdf5;--accent-cn:#059669;
+  --shadow:0 8px 24px rgba(15,23,42,.06);--pill:#f1f5f9;--header:rgba(248,250,252,.88);
+}
+[data-theme="dark"]{
+  --bg:#0b1120;--card:#111827;--text:#f1f5f9;--muted:#94a3b8;--border:#1e293b;
+  --accent:#60a5fa;--accent-hover:#93c5fd;--soft:rgba(37,99,235,.16);--soft-cn:rgba(16,185,129,.16);--accent-cn:#34d399;
+  --shadow:0 10px 28px rgba(0,0,0,.35);--pill:#1e293b;--header:rgba(11,17,32,.88);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Inter,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;background:var(--bg);color:var(--text);line-height:1.5;transition:background .2s,color .2s}
+a{text-decoration:none;color:inherit}
+.container{width:min(1200px,calc(100% - 32px));margin:auto}
+
+header{position:sticky;top:0;z-index:20;background:var(--header);backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
+nav{height:66px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{font-weight:800;font-size:17px;display:flex;gap:10px;align-items:center}
+.logo{width:38px;height:38px;border-radius:11px;background:linear-gradient(135deg,#2563eb,#0f172a);color:#fff;display:grid;place-items:center;font-weight:900;font-size:14px}
+.nav-right{display:flex;align-items:center;gap:10px}
+.navlink{color:var(--muted);font-size:13px;font-weight:700;padding:6px 10px;border-radius:8px;transition:.15s}
+.navlink:hover{color:var(--text);background:var(--pill)}
+.theme-btn{border:1px solid var(--border);background:var(--card);color:var(--text);padding:7px 11px;border-radius:10px;cursor:pointer;font-size:13px;font-weight:700;display:inline-flex;align-items:center;gap:6px}
+.theme-btn:hover{border-color:var(--accent)}
+
+.hero{text-align:center;padding:56px 0 32px}
+.eyebrow{display:inline-flex;align-items:center;gap:6px;padding:6px 13px;border-radius:999px;background:var(--soft);color:var(--accent);font-size:12px;font-weight:800;letter-spacing:.02em}
+.hero h1{font-size:clamp(34px,6vw,60px);line-height:1.05;letter-spacing:-.04em;margin:16px auto 14px;max-width:860px}
+.hero p{max-width:680px;margin:0 auto 24px;color:var(--muted);font-size:17px}
+
+.stats-bar{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:0 auto 12px}
+.stat-pill{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:10px 16px;font-size:13px;font-weight:700;box-shadow:var(--shadow);display:flex;align-items:center;gap:8px}
+.stat-pill span{color:var(--accent);font-weight:800}
+.progress-wrap{max-width:460px;margin:14px auto 0;background:var(--card);border:1px solid var(--border);border-radius:14px;padding:12px 16px;box-shadow:var(--shadow);text-align:left}
+.progress-head{display:flex;justify-content:space-between;align-items:center;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:8px}
+.progress-track{height:8px;background:var(--pill);border-radius:999px;overflow:hidden}
+.progress-fill{height:100%;width:0%;background:linear-gradient(90deg,#2563eb,#10b981);border-radius:999px;transition:width .3s ease}
+
+.controls{padding:18px 0 10px}
+.search-wrap{position:relative}
+.search{width:100%;padding:15px 68px 15px 18px;border:1px solid var(--border);border-radius:14px;background:var(--card);color:var(--text);font-size:15px;outline:none;box-shadow:var(--shadow)}
+.search:focus{border-color:var(--accent)}
+.search-kbd{position:absolute;right:14px;top:50%;transform:translateY(-50%);font-family:ui-monospace,monospace;font-size:11px;padding:3px 7px;border-radius:6px;background:var(--pill);color:var(--muted);border:1px solid var(--border);pointer-events:none}
+.filter-row{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin:14px 0 22px}
+.filters{display:flex;gap:8px;flex-wrap:wrap}
+.filter{border:1px solid var(--border);background:var(--card);padding:8px 14px;border-radius:999px;cursor:pointer;font-size:13px;font-weight:700;color:var(--muted);transition:.15s}
+.filter:hover{border-color:var(--accent);color:var(--text)}
+.filter.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+
+.recent-box{margin:8px 0 24px;display:none}
+.recent-box.visible{display:block}
+.recent-title{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:0 0 10px}
+.recent-list{display:flex;flex-wrap:wrap;gap:8px}
+.recent-chip{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:10px;background:var(--card);border:1px solid var(--border);font-size:13px;font-weight:600;transition:.15s}
+.recent-chip:hover{border-color:var(--accent);transform:translateY(-1px)}
+
+.section{padding:14px 0 34px}
+.section-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.section h2{font-size:24px;margin:0}
+.section-sub{color:var(--muted);margin:3px 0 0;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(275px,1fr));gap:16px}
+
+.card{position:relative;display:flex;flex-direction:column;justify-content:space-between;background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px;box-shadow:var(--shadow);transition:transform .18s,border-color .18s}
+.card:hover{transform:translateY(-3px);border-color:var(--accent)}
+.card-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.icon{font-size:26px}
+.badges{display:flex;align-items:center;gap:6px}
+.tag{display:inline-block;padding:4px 9px;border-radius:999px;background:var(--soft);color:var(--accent);font-size:11px;font-weight:800}
+.tag.cn{background:var(--soft-cn);color:var(--accent-cn)}
+.done-btn{border:1px solid var(--border);background:var(--pill);color:var(--muted);border-radius:999px;padding:3px 8px;font-size:11px;font-weight:700;cursor:pointer;transition:.15s}
+.done-btn.studied{background:rgba(16,185,129,.16);border-color:rgba(16,185,129,.45);color:#10b981}
+.card h3{margin:12px 0 6px;font-size:17px;line-height:1.3}
+.card p{margin:0 0 12px;color:var(--muted);font-size:13.5px}
+.topics{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:14px}
+.topic-pill{font-size:11px;font-weight:600;padding:3px 7px;border-radius:6px;background:var(--pill);color:var(--muted)}
+.open{display:inline-flex;align-items:center;gap:4px;color:var(--accent);font-weight:800;font-size:13px}
+
+.empty{display:none;text-align:center;color:var(--muted);padding:40px 16px;background:var(--card);border:1px dashed var(--border);border-radius:16px}
+.ref-backdrop{display:none;position:fixed;inset:0;z-index:50;background:rgba(2,6,23,.72);backdrop-filter:blur(4px);padding:32px 16px;align-items:center;justify-content:center}
+.ref-backdrop.open{display:flex}
+.ref-modal{width:min(780px,100%);max-height:86vh;display:flex;flex-direction:column;background:var(--card);color:var(--text);border:1px solid var(--border);border-radius:18px;box-shadow:0 24px 48px rgba(0,0,0,.35);overflow:hidden}
+.ref-head{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--border)}
+.ref-tabs{display:flex;gap:8px;padding:12px 20px;border-bottom:1px solid var(--border);background:var(--bg)}
+.ref-body{padding:18px 20px;overflow-y:auto;display:grid;gap:12px}
+.ref-card{border:1px solid var(--border);border-radius:12px;padding:13px 15px;background:var(--bg)}
+.ref-card h4{margin:0 0 6px;font-size:14px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.ref-card p,.ref-card li{margin:0;font-size:13px;color:var(--muted);line-height:1.55}
+.ref-card code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;padding:2px 6px;border-radius:5px;background:var(--pill);color:var(--text)}
+footer{border-top:1px solid var(--border);padding:28px 0;color:var(--muted);font-size:13px;text-align:center;margin-top:24px}
+.credit{color:var(--accent);font-weight:800}
 </style>
 </head>
 <body>
-<header><div class="container"><nav><a class="brand" href="./"><span class="logo">CS</span><span>CS Study Lab</span></a><a class="navlink" href="#tools">All Tools</a></nav></div></header>
+<header>
+  <div class="container">
+    <nav>
+      <a class="brand" href="./"><span class="logo">CS</span><span>CS Study Lab</span></a>
+      <div class="nav-right">
+        <a class="navlink" href="#tools">All Tools</a>
+        <button id="ref-open" class="theme-btn" type="button">📖 Quick Reference</button>
+        <a class="navlink" href="https://github.com/Tanvir-c183/CS-Study-Lab" target="_blank" rel="noopener">GitHub</a>
+        <button id="theme-toggle" class="theme-btn" type="button" aria-label="Toggle dark mode">🌙 Dark</button>
+      </div>
+    </nav>
+  </div>
+</header>
+
 <main>
-<section class="hero"><div class="container">
-<span class="eyebrow">Interactive CS Study Tools</span>
-<h1>Learn by solving, simulating and visualizing.</h1>
-<p>A growing collection of browser-based tools for DAA and Computer Networks. No installation required — open a tool and start experimenting.</p>
-</div></section>
-<section class="controls" id="tools"><div class="container">
-<input id="search" class="search" type="search" placeholder="Search tools, topics, algorithms..." aria-label="Search tools">
-<div class="filters"><button class="filter active" data-filter="All">All</button><button class="filter" data-filter="DAA">DAA</button><button class="filter" data-filter="Computer Networks">Computer Networks</button></div>
-<div id="sections"></div><div id="empty" class="empty">No matching tool found.</div>
-</div></section>
+  <section class="hero">
+    <div class="container">
+      <span class="eyebrow">Interactive CS Study Tools · DAA &amp; Computer Networks</span>
+      <h1>Learn by solving, simulating and visualizing.</h1>
+      <p>Browser-based algorithm solvers, step-by-step protocol simulators, and interactive network visualizers. Zero setup — open a tool and experiment live.</p>
+      <div class="stats-bar">
+        <div class="stat-pill"><span>13</span> Interactive Tools</div>
+        <div class="stat-pill"><span>4</span> DAA Solvers &amp; Labs</div>
+        <div class="stat-pill"><span>9</span> Network Simulators</div>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-head">
+          <span>Study Progress</span>
+          <span id="progress-text">0 / 13 studied</span>
+        </div>
+        <div class="progress-track"><div id="progress-fill" class="progress-fill"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="controls" id="tools">
+    <div class="container">
+      <div class="search-wrap">
+        <input id="search" class="search" type="search" placeholder="Search tools, algorithms, or protocols (e.g. knapsack, master theorem, cidr, go-back-n, crc)..." aria-label="Search tools">
+        <span class="search-kbd">/</span>
+      </div>
+      <div class="filter-row">
+        <div class="filters" id="subject-filters">
+          <button class="filter active" data-filter="All">All (13)</button>
+          <button class="filter" data-filter="DAA">DAA (4)</button>
+          <button class="filter" data-filter="Computer Networks">Computer Networks (9)</button>
+        </div>
+        <div class="filters" id="type-filters">
+          <button class="filter active" data-type="All">All Types</button>
+          <button class="filter" data-type="Solver">Solver</button>
+          <button class="filter" data-type="Simulator">Simulator</button>
+          <button class="filter" data-type="Visualizer">Visualizer</button>
+        </div>
+      </div>
+
+      <div id="recent-box" class="recent-box">
+        <p class="recent-title">Recently Opened</p>
+        <div id="recent-list" class="recent-list"></div>
+      </div>
+
+      <div id="sections"></div>
+      <div id="empty" class="empty">No matching tool found. Try clearing your search or switching filters.</div>
+    </div>
+  </section>
 </main>
-<footer>CS Study Lab · Interactive learning tools · <span class="credit">Created by Tanvir Ahmed</span></footer>
+
+<footer>
+  CS Study Lab · Interactive learning tools · <span class="credit">Created by Tanvir Ahmed</span>
+</footer>
+
+<div id="ref-backdrop" class="ref-backdrop" role="dialog" aria-modal="true" aria-label="Quick Reference">
+  <div class="ref-modal">
+    <div class="ref-head">
+      <strong>📖 Exam Quick Reference — Formulas &amp; Complexities</strong>
+      <button id="ref-close" class="theme-btn" type="button">✕ Close</button>
+    </div>
+    <div class="ref-tabs">
+      <button class="filter active" data-ref="daa" type="button">DAA Formulas &amp; Complexity</button>
+      <button class="filter" data-ref="cn" type="button">Computer Networks Formulas</button>
+    </div>
+    <div id="ref-body" class="ref-body"></div>
+  </div>
+</div>
+
 <script>
-const tools=[
-{name:"Dynamic Programming Solver",subject:"DAA",type:"Solver",icon:"🧮",desc:"Interactive Dynamic Programming problem-solving workbench.",path:"tools/daa/dynamic-programming/"},
-{name:"Greedy Algorithm Solver",subject:"DAA",type:"Solver",icon:"⚡",desc:"Explore and solve common Greedy Algorithm problems.",path:"tools/daa/greedy-algorithms/"},
-{name:"Activity Selection Solver",subject:"DAA",type:"Solver",icon:"📊",desc:"Work through activity-selection problems interactively.",path:"tools/daa/activity-selection/"},
-{name:"Graham Scan Visualizer",subject:"DAA",type:"Visualizer",icon:"📐",desc:"Explore convex hull construction using Graham Scan.",path:"tools/daa/graham-scan/"},
-{name:"Collision & Broadcast Domain",subject:"Computer Networks",type:"Visualizer",icon:"🔗",desc:"Study collision domains and broadcast domains with an interactive workbench.",path:"tools/computer-networks/collision-broadcast-domain/"},
-{name:"Ethernet / Wi‑Fi Visualizer",subject:"Computer Networks",type:"Visualizer",icon:"📶",desc:"Visualize Ethernet and Wi‑Fi communication with multiple addresses.",path:"tools/computer-networks/ethernet-wifi-visualizer/"},
-{name:"Go-Back-N ARQ Simulator",subject:"Computer Networks",type:"Simulator",icon:"📡",desc:"Interactive sliding-window ARQ workbench with ACKs, retransmissions, timeouts and fault scenarios.",path:"tools/computer-networks/go-back-n/"},
-{name:"CIDR / VLSM Workbench",subject:"Computer Networks",type:"Solver",icon:"🌐",desc:"Solve IPv4 addressing, CIDR and VLSM calculations.",path:"tools/computer-networks/cidr-vlsm/"},
-{name:"Selective Repeat ARQ",subject:"Computer Networks",type:"Simulator",icon:"🔄",desc:"Interactive Selective Repeat ARQ simulation and protocol exploration.",path:"tools/computer-networks/selective-repeat/"},
-{name:"Stop-and-Wait ARQ",subject:"Computer Networks",type:"Simulator",icon:"⏳",desc:"Study Stop-and-Wait ARQ with relevant inputs and interactive behavior.",path:"tools/computer-networks/stop-and-wait/"},
-{name:"CRC Simulator",subject:"Computer Networks",type:"Solver",icon:"🧩",desc:"Calculate and explore Cyclic Redundancy Check operations.",path:"tools/computer-networks/crc/"},
-{name:"Hamming Code Simulator",subject:"Computer Networks",type:"Solver",icon:"🔢",desc:"Study parity bits, error detection and Hamming-code correction.",path:"tools/computer-networks/hamming-code/"},
-{name:"Network Domain Explorer",subject:"Computer Networks",type:"Visualizer",icon:"🗺️",desc:"Explore hierarchical network/domain concepts interactively.",path:"tools/computer-networks/dns-hierarchy/"}
+const tools = [
+  { id: "dynamic-programming", name: "Dynamic Programming Solver", subject: "DAA", type: "Solver", icon: "🧮", desc: "Step-by-step DP table builder, recurrence traces, and complexity charts.", topics: ["0/1 Knapsack", "LCS", "Matrix Chain", "Edit Distance", "Floyd-Warshall"], path: "tools/daa/dynamic-programming/" },
+  { id: "greedy-algorithms", name: "Greedy Algorithm Solver", subject: "DAA", type: "Solver", icon: "⚡", desc: "Interactive solver & visualizer for classic greedy optimization problems.", topics: ["Prim's MST", "Kruskal's MST", "Huffman Coding", "Fractional Knapsack"], path: "tools/daa/greedy-algorithms/" },
+  { id: "activity-selection", name: "Activity Selection Solver", subject: "DAA", type: "Solver", icon: "📊", desc: "Schedule non-overlapping intervals with earliest-finish-time greedy traces.", topics: ["Interval Scheduling", "Greedy Choice", "Timeline View"], path: "tools/daa/activity-selection/" },
+  { id: "graham-scan", name: "DAA Unit IV & Graham Scan Lab", subject: "DAA", type: "Visualizer", icon: "📐", desc: "Divide & Conquer, Master Theorem solver, Convex Hull, and Backtracking lab.", topics: ["Graham Scan", "Master Theorem", "N-Queens", "Divide & Conquer"], path: "tools/daa/graham-scan/" },
+  { id: "go-back-n", name: "Go-Back-N ARQ Simulator", subject: "Computer Networks", type: "Simulator", icon: "📡", desc: "Sliding-window ARQ workbench with ACKs, timeouts, and packet loss injection.", topics: ["Sliding Window", "Cumulative ACK", "Timeout Recovery"], path: "tools/computer-networks/go-back-n/" },
+  { id: "selective-repeat", name: "Selective Repeat ARQ", subject: "Computer Networks", type: "Simulator", icon: "🔄", desc: "Simulate out-of-order frame buffering, individual ACKs/NAKs, and window bounds.", topics: ["Receiver Buffer", "Individual ACK", "Window Size ≤ 2^(m-1)"], path: "tools/computer-networks/selective-repeat/" },
+  { id: "stop-and-wait", name: "Stop-and-Wait ARQ", subject: "Computer Networks", type: "Simulator", icon: "⏳", desc: "Visualize 1-bit sequence numbers, RTT efficiency, and lost ACK recovery.", topics: ["Sequence 0/1", "Link Utilization", "Timeout Timer"], path: "tools/computer-networks/stop-and-wait/" },
+  { id: "cidr-vlsm", name: "CIDR / VLSM Workbench", subject: "Computer Networks", type: "Solver", icon: "🌐", desc: "Compute IPv4 subnets, classful/classless masks, broadcast, and VLSM allocations.", topics: ["IPv4 Subnetting", "CIDR Prefix", "VLSM Planner"], path: "tools/computer-networks/cidr-vlsm/" },
+  { id: "crc", name: "CRC Simulator", subject: "Computer Networks", type: "Solver", icon: "🧩", desc: "Step-by-step modulo-2 XOR polynomial division, codeword generation, and checking.", topics: ["XOR Division", "Generator Poly", "Syndrome Check"], path: "tools/computer-networks/crc/" },
+  { id: "hamming-code", name: "Hamming Code Simulator", subject: "Computer Networks", type: "Solver", icon: "🔢", desc: "Calculate even/odd parity bits, inject bit flips, and verify single-bit correction.", topics: ["Parity Bits", "Error Injection", "Bit Correction"], path: "tools/computer-networks/hamming-code/" },
+  { id: "ethernet-wifi-visualizer", name: "Ethernet / Wi-Fi Visualizer", subject: "Computer Networks", type: "Visualizer", icon: "📶", desc: "Compare 802.3 wired vs 802.11 wireless frames, CSMA/CD, CSMA/CA, and addressing.", topics: ["CSMA/CD vs CA", "802.11 4-Address", "Frame Format"], path: "tools/computer-networks/ethernet-wifi-visualizer/" },
+  { id: "collision-broadcast-domain", name: "Collision & Broadcast Domain", subject: "Computer Networks", type: "Visualizer", icon: "🔗", desc: "Analyze how hubs, switches, routers, and VLANs segment network domains.", topics: ["Hub vs Switch", "Router Boundaries", "VLANs"], path: "tools/computer-networks/collision-broadcast-domain/" },
+  { id: "dns-hierarchy", name: "Network Domain Explorer", subject: "Computer Networks", type: "Visualizer", icon: "🗺️", desc: "Explore DNS hierarchy, root/TLD/authoritative servers, and iterative vs recursive lookup.", topics: ["Root & TLD", "Recursive Lookup", "DNS Records"], path: "tools/computer-networks/dns-hierarchy/" }
 ];
-const sections=document.getElementById("sections"),empty=document.getElementById("empty"),search=document.getElementById("search");
-let filter="All";
-function render(){
- const q=search.value.trim().toLowerCase();
- const visible=tools.filter(t=>(filter==="All"||t.subject===filter)&&(!q||(t.name+" "+t.subject+" "+t.type+" "+t.desc).toLowerCase().includes(q)));
- sections.innerHTML="";
- for(const subject of ["DAA","Computer Networks"]){
-   const list=visible.filter(t=>t.subject===subject); if(!list.length) continue;
-   const s=document.createElement("section");s.className="section";
-   s.innerHTML='<h2>'+subject+'</h2><p class="section-sub">'+(subject==="DAA"?"Design and Analysis of Algorithms":"Interactive networking simulators, solvers and visualizers")+'</p><div class="grid">'+list.map(t=>'<a class="card" href="'+t.path+'"><div class="icon">'+t.icon+'</div><span class="tag">'+t.type+'</span><h3>'+t.name+'</h3><p>'+t.desc+'</p><span class="open">Open tool →</span></a>').join("")+'</div>';
-   sections.appendChild(s);
- }
- empty.style.display=visible.length?"none":"block";
+
+const PROGRESS_KEY = "cs_study_lab_studied_v1";
+const RECENT_KEY = "cs_study_lab_recent_v1";
+const THEME_KEY = "cs_study_lab_theme_v1";
+
+const sections = document.getElementById("sections");
+const empty = document.getElementById("empty");
+const search = document.getElementById("search");
+const progressText = document.getElementById("progress-text");
+const progressFill = document.getElementById("progress-fill");
+const recentBox = document.getElementById("recent-box");
+const recentList = document.getElementById("recent-list");
+const themeBtn = document.getElementById("theme-toggle");
+
+let subjectFilter = "All";
+let typeFilter = "All";
+
+function readList(key) {
+  try {
+    const v = JSON.parse(localStorage.getItem(key));
+    return Array.isArray(v) ? v : [];
+  } catch { return []; }
 }
-document.querySelectorAll(".filter").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll(".filter").forEach(x=>x.classList.remove("active"));b.classList.add("active");filter=b.dataset.filter;render()}));
-search.addEventListener("input",render);render();
+
+function writeList(key, arr) {
+  try { localStorage.setItem(key, JSON.stringify(arr)); } catch {}
+}
+
+let studied = new Set(readList(PROGRESS_KEY));
+
+function applyTheme(theme) {
+  document.documentElement.setAttribute("data-theme", theme);
+  themeBtn.textContent = theme === "dark" ? "☀️ Light" : "🌙 Dark";
+  try { localStorage.setItem(THEME_KEY, theme); } catch {}
+}
+
+const savedTheme = (() => { try { return localStorage.getItem(THEME_KEY); } catch { return null; } })();
+applyTheme(savedTheme || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
+
+themeBtn.addEventListener("click", () => {
+  const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+  applyTheme(next);
+});
+
+function updateProgressUI() {
+  const count = tools.filter(t => studied.has(t.id)).length;
+  progressText.textContent = count + " / " + tools.length + " studied";
+  progressFill.style.width = Math.round((count / tools.length) * 100) + "%";
+}
+
+function renderRecent() {
+  const ids = readList(RECENT_KEY);
+  const items = ids.map(id => tools.find(t => t.id === id)).filter(Boolean);
+  recentBox.classList.toggle("visible", items.length > 0);
+  recentList.innerHTML = items.map(t =>
+    `<a class="recent-chip" href="${t.path}"><span>${t.icon}</span><span>${t.name}</span></a>`
+  ).join("");
+}
+
+function render() {
+  const q = search.value.trim().toLowerCase();
+  const visible = tools.filter(t =>
+    (subjectFilter === "All" || t.subject === subjectFilter) &&
+    (typeFilter === "All" || t.type === typeFilter) &&
+    (!q || (t.name + " " + t.subject + " " + t.type + " " + t.desc + " " + t.topics.join(" ")).toLowerCase().includes(q))
+  );
+
+  sections.innerHTML = "";
+  for (const subject of ["DAA", "Computer Networks"]) {
+    const list = visible.filter(t => t.subject === subject);
+    if (!list.length) continue;
+    const s = document.createElement("section");
+    s.className = "section";
+    const subText = subject === "DAA"
+      ? "Design and Analysis of Algorithms — solvers & complexity visualizers"
+      : "Interactive networking simulators, protocol workbenches & visualizers";
+    s.innerHTML = `
+      <div class="section-head">
+        <div>
+          <h2>${subject}</h2>
+          <p class="section-sub">${subText}</p>
+        </div>
+      </div>
+      <div class="grid">
+        ${list.map(t => {
+          const isDone = studied.has(t.id);
+          return `
+            <div class="card">
+              <div>
+                <div class="card-top">
+                  <div class="icon">${t.icon}</div>
+                  <div class="badges">
+                    <button type="button" class="done-btn ${isDone ? "studied" : ""}" data-id="${t.id}" title="Toggle studied status">${isDone ? "✓ Studied" : "Mark studied"}</button>
+                    <span class="tag ${t.subject === "Computer Networks" ? "cn" : ""}">${t.type}</span>
+                  </div>
+                </div>
+                <h3><a href="${t.path}">${t.name}</a></h3>
+                <p>${t.desc}</p>
+                <div class="topics">${t.topics.map(tp => `<span class="topic-pill">${tp}</span>`).join("")}</div>
+              </div>
+              <a class="open" href="${t.path}">Open tool →</a>
+            </div>
+          `;
+        }).join("")}
+      </div>
+    `;
+    sections.appendChild(s);
+  }
+
+  sections.querySelectorAll(".done-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const id = btn.dataset.id;
+      if (studied.has(id)) studied.delete(id);
+      else studied.add(id);
+      writeList(PROGRESS_KEY, Array.from(studied));
+      updateProgressUI();
+      render();
+    });
+  });
+
+  empty.style.display = visible.length ? "none" : "block";
+}
+
+document.querySelectorAll("#subject-filters .filter").forEach(b =>
+  b.addEventListener("click", () => {
+    document.querySelectorAll("#subject-filters .filter").forEach(x => x.classList.remove("active"));
+    b.classList.add("active");
+    subjectFilter = b.dataset.filter;
+    render();
+  })
+);
+
+document.querySelectorAll("#type-filters .filter").forEach(b =>
+  b.addEventListener("click", () => {
+    document.querySelectorAll("#type-filters .filter").forEach(x => x.classList.remove("active"));
+    b.classList.add("active");
+    typeFilter = b.dataset.type;
+    render();
+  })
+);
+
+search.addEventListener("input", render);
+document.addEventListener("keydown", e => {
+  if (e.key === "/" && document.activeElement !== search) {
+    e.preventDefault();
+    search.focus();
+  } else if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+    e.preventDefault();
+    search.focus();
+  }
+});
+
+updateProgressUI();
+renderRecent();
+render();
+
+const REF_DATA = {
+  daa: [
+    { title: "0/1 Knapsack (Dynamic Programming)", badge: "O(n·W)", body: "Recurrence: <code>dp[i][w] = max(dp[i-1][w], v_i + dp[i-1][w - w_i])</code>. Unlike Fractional Knapsack, greedy does not guarantee optimality.", link: "tools/daa/dynamic-programming/" },
+    { title: "Longest Common Subsequence (LCS)", badge: "O(m·n)", body: "If <code>X[i] == Y[j]</code> then <code>1 + dp[i-1][j-1]</code>; else <code>max(dp[i-1][j], dp[i][j-1])</code>.", link: "tools/daa/dynamic-programming/" },
+    { title: "Greedy Algorithms (Prim's, Kruskal's, Huffman)", badge: "O(E log V)", body: "Prim's &amp; Kruskal's find Minimum Spanning Trees; Huffman builds optimal prefix codes using a min-heap in <code>O(n log n)</code>.", link: "tools/daa/greedy-algorithms/" },
+    { title: "Activity Selection", badge: "O(n log n)", body: "Sort activities by earliest finish time <code>f_i</code>, then greedily pick each activity with <code>s_j ≥ last_finish</code>.", link: "tools/daa/activity-selection/" },
+    { title: "Master Theorem &amp; Graham Scan", badge: "O(n log n)", body: "For <code>T(n) = aT(n/b) + f(n)</code>, compare <code>f(n)</code> against <code>n^(log_b a)</code>. Graham Scan computes Convex Hull in <code>O(n log n)</code>.", link: "tools/daa/graham-scan/" }
+  ],
+  cn: [
+    { title: "ARQ Link Utilization (Stop-and-Wait / GBN / SR)", badge: "η = W / (1 + 2a)", body: "Where <code>a = T_p / T_t</code> (propagation / transmission time). Stop-and-Wait uses <code>W = 1</code>; Go-Back-N requires <code>W ≤ 2^m - 1</code>; Selective Repeat requires <code>W ≤ 2^(m-1)</code>.", link: "tools/computer-networks/go-back-n/" },
+    { title: "CIDR &amp; VLSM Subnetting", badge: "2^(32-n) - 2", body: "Usable hosts per subnet = <code>2^(32 - prefix) - 2</code>. Always allocate VLSM blocks from largest host requirement to smallest.", link: "tools/computer-networks/cidr-vlsm/" },
+    { title: "Hamming Code Parity Bits", badge: "2^r ≥ m + r + 1", body: "Parity bits sit at powers of 2 (1, 2, 4, 8…). Non-zero syndrome directly gives the 1-based position of a single-bit error.", link: "tools/computer-networks/hamming-code/" },
+    { title: "CRC Polynomial Division", badge: "Modulo-2 XOR", body: "Append <code>k - 1</code> zeros to data for a <code>k</code>-bit generator, divide via XOR without carries, and append the remainder.", link: "tools/computer-networks/crc/" }
+  ]
+};
+const refBackdrop = document.getElementById("ref-backdrop");
+const refBody = document.getElementById("ref-body");
+let activeRef = "daa";
+function renderRef() {
+  refBody.innerHTML = REF_DATA[activeRef].map(item => `
+    <div class="ref-card">
+      <h4><span>${item.title}</span><span class="tag ${activeRef === "cn" ? "cn" : ""}">${item.badge}</span></h4>
+      <p>${item.body}</p>
+      <p style="margin-top:8px"><a class="open" href="${item.link}">Open tool →</a></p>
+    </div>
+  `).join("");
+}
+document.getElementById("ref-open").addEventListener("click", () => { renderRef(); refBackdrop.classList.add("open"); });
+document.getElementById("ref-close").addEventListener("click", () => refBackdrop.classList.remove("open"));
+refBackdrop.addEventListener("click", e => { if (e.target === refBackdrop) refBackdrop.classList.remove("open"); });
+document.querySelectorAll("[data-ref]").forEach(btn => btn.addEventListener("click", () => {
+  document.querySelectorAll("[data-ref]").forEach(b => b.classList.remove("active"));
+  btn.classList.add("active");
+  activeRef = btn.dataset.ref;
+  renderRef();
+}));
 </script>
 </body>
 </html>

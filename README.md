@@ -14,6 +14,12 @@ Instead of only reading theory, you can **enter values, run algorithms, visualiz
 
 The collection is designed to grow as new subjects and study topics are covered.
 
+## ✨ Key Features
+
+- **Unified Navigation & Quick Switcher (`⌘K` / `Ctrl+K`):** Jump between any DAA solver or Computer Networks visualizer from a shared top bar inside every tool.
+- **Study Progress & Recently Opened:** Mark tools as studied (`localStorage`-persisted) and track your progress across all 13 tools.
+- **Searchable Portal with Light/Dark Mode:** Filter by subject (`DAA`, `Computer Networks`), tool type (`Solver`, `Simulator`, `Visualizer`), or keyword.
+
 ## 🧰 Current Study Tools
 
 ### Design & Analysis of Algorithms (DAA)
