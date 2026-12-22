@@ -1587,18 +1587,15 @@
         }
 
         function updateCoreMetrics(result) {
-            document.getElementById('sol-tt').innerText =
-                result.tt != null ? `${Number(result.tt).toFixed(2)} ms` : '—';
-            document.getElementById('sol-tp').innerText =
-                result.tp != null ? `${Number(result.tp).toFixed(2)} ms` : '—';
-            document.getElementById('sol-a').innerText =
-                result.tt != null && result.tp != null
-                    ? (Number(result.tp) / Number(result.tt)).toFixed(2)
-                    : '—';
-            document.getElementById('sol-eff').innerText =
-                result.eff != null && Number.isFinite(result.eff)
-                    ? `${Number(result.eff).toFixed(2)} %`
-                    : '—';
+            const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.innerText = val; };
+            setTxt('sol-tt', result.tt != null ? `${Number(result.tt).toFixed(2)} ms` : '—');
+            setTxt('sol-tp', result.tp != null ? `${Number(result.tp).toFixed(2)} ms` : '—');
+            setTxt('sol-a', result.tt != null && result.tp != null
+                ? (Number(result.tp) / Number(result.tt)).toFixed(2)
+                : '—');
+            setTxt('sol-eff', result.eff != null && Number.isFinite(result.eff)
+                ? `${Number(result.eff).toFixed(2)} %`
+                : '—');
         }
 
         function loadSelectedQuestion() {
@@ -1816,5 +1813,6 @@
             updateSimUI();
         });
     </script>
+  <script src="../../../assets/lab-nav.js"></script>
 </body>
 </html>
